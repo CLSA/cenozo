@@ -361,15 +361,17 @@ export class CN_common {
    * @return boolean
    */
   static is_datetime_type(type, subtype) {
-    let type_list = [];
+    let type_list = [
+      "date", "datetime", "datetimesecond",
+      "dob", "dod", "dodyear", "dodyearmonth",
+      "time", "timesecond",
+    ];
     if ("date" == subtype) {
-      type_list = ["datetimesecond", "datetime", "date", "dob", "dod"];
+      type_list = type_list.filter(type => !type.match(/^time/));
     } else if ("time" == subtype) {
-      type_list = ["time", "timesecond"];
+      type_list = type_list.filter(type => type.match(/^time/));
     } else if ("second" == subtype) {
-      type_list = ["datetimesecond", "timesecond"];
-    } else {
-      type_list = ["datetimesecond", "datetime", "date", "dob", "dod", "timesecond", "time"];
+      type_list = type_list.filter(type => type.match("second"));
     }
 
     return type_list.includes(type);
@@ -424,6 +426,10 @@ export class CN_common {
     let include_time = false;
     if ("dob" == format || "dod" == format) {
       options = { year: "numeric", month: "short", day: "numeric" };
+    } else if ("dodyear" == format) {
+      options = { year: "numeric" };
+    } else if ("dodyearmonth" == format) {
+      options = { year: "numeric", month: "short" };
     } else if (this.is_datetime_type(format, "date")) {
       options = { year: "numeric", month: long_form ? "long" : "short", day: "numeric" };
       if (long_form) options.weekday = "long";

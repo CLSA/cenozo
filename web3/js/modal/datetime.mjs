@@ -47,7 +47,7 @@ export class CN_modal_datetime extends CN_base_modal {
 
     // set irrelevant time components to 0
     const value = this.get_config("value");
-    if (["date", "dob", "dod"].includes(mode)) {
+    if (CN_common.is_datetime_type(mode, "date") && !CN_common.is_datetime_type(mode, "time")) {
       value.setHours(0);
       value.setMinutes(0);
       value.setSeconds(0);
@@ -150,7 +150,7 @@ export class CN_modal_datetime extends CN_base_modal {
       });
     }
 
-    if (["datetime", "datetimesecond", "time", "timesecond"].includes(mode)) {
+    if (CN_common.is_datetime_type(mode, "time")) {
       const time_picker_el = body_el.querySelector('[name="time-picker"]');
       this.#time_picker = CN_element_time_picker.append(time_picker_el, {
         hours: value.getHours(),
@@ -177,10 +177,10 @@ export class CN_modal_datetime extends CN_base_modal {
    */
   _create_footer_element() {
     const footer_el = super._create_footer_element();
-
     const btn_group_el = footer_el.querySelector("div[name=left-btn-group]");
 
-    if (["date", "dob", "dod"].includes(this.get_config("mode"))) {
+    const mode = this.get_config("mode");
+    if (CN_common.is_datetime_type(mode, "date") && !CN_common.is_datetime_type(mode, "time")) {
       const today_btn_el = this.constructor.html(
         '<button type="button" name="today" class="btn btn-light">Today</button>'
       );

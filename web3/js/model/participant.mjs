@@ -171,6 +171,14 @@ export class CN_model_participant extends CN_model_base_person {
               get_min: () => this.get_action().get_property("date_of_birth").form_input.get_date(),
               get_max: () => CN_common.get_date(),
               get_dob: async () => this.get_action().get_property("date_of_birth").form_input.get_date(),
+              get_datetime_format: async () => {
+                const accuracy = this.get_action().get_property_value("date_of_death_accuracy");
+                return (
+                  "day unknown" == accuracy ? "dodyearmonth" :
+                  "month and day unknown" == accuracy ? "dodyear" :
+                  "dod"
+                );
+              },
             },
             date_of_death_accuracy: {
               title: "Date of Death Accuracy",
@@ -1268,12 +1276,16 @@ export class CN_scripts_participant extends CN_base_action {
     }
 
     if ("header" == type) {
-      return `
-        Utility scripts for
-        ${this.#participant.first_name}
-        ${this.#participant.last_name}
-        (${this.#participant.uid})
-      `;
+      return (
+        this.#participant ?
+        `
+          Utility scripts for
+          ${this.#participant.first_name}
+          ${this.#participant.last_name}
+          (${this.#participant.uid})
+        ` :
+        "Loading..."
+      );
     }
 
     return await super.get_text(type);
@@ -1318,7 +1330,6 @@ export class CN_scripts_participant extends CN_base_action {
     this.#participant = participant_response;
     this.#script_list = script_response;
 
-
     // initialize all scripts in parallel
     await Promise.all(this.#script_list.map(script => {
       script.launcher = new CN_script_launcher({
@@ -1334,6 +1345,8 @@ export class CN_scripts_participant extends CN_base_action {
    * Extend parent method
    */
   update_element() {
+    super.update_element();
+
     const script_list_el = this.get_body_element().querySelector("[name=script-list]");
 
     script_list_el.innerHTML = "";

@@ -323,15 +323,6 @@ class session extends CN_base_object {
     }
   }
 
-  /**
-   * Returns the name.action of the root module (or null if there is no root module)
-   * @return string
-   */
-  #get_root_action_name() {
-    const model = 0 == this.#path_model_list.length ? null : this.#path_model_list[0];
-    return model ? `${model.get_name()}.${model.get_action_name()}` : null;
-  }
-
   #set_loading_state(loading) {
     if (loading) {
       document.querySelector("body").classList.add("loading");
@@ -503,13 +494,15 @@ class session extends CN_base_object {
 
     // highlight menu item corresponding with the path's first model
     if (0 < this.#path_model_list.length) {
-      let name = this.#get_root_action_name();
+      const root_name = this.get_root_name();
+      const root_action_name = this.get_root_action_name();
+      let root_name_action = root_name && root_action_name ? `${root_name}.${root_action_name}` : null;
       // reports all have the same action name, so add the report-type identifier
-      if ("report_type.view" == this.#get_root_action_name()) {
-        name += '.' + this.get_root_model().get_identifier();
+      if ("report_type.view" == root_name_action) {
+        root_name_action += '.' + this.get_root_model().get_identifier();
       }
 
-      let menu_btn_el = this.#menu_el.querySelector(`button[name="${name}"]`);
+      let menu_btn_el = this.#menu_el.querySelector(`button[name="${root_name_action}"]`);
       if (menu_btn_el) {
         menu_btn_el.classList.add("fw-bold");
       } else {

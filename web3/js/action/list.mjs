@@ -1070,9 +1070,15 @@ export class CN_action_list extends CN_base_action {
     }
 
     return this.constructor.html(`
-      <td class="text-${column.align} text-truncate border border-light border-2 px-3">
-        ${value}
-      </td>
+      <td class="
+        ${0 < column.condition_list.length ? "table-active" : ""}
+        text-${column.align}
+        text-truncate
+        border
+        border-light
+        border-2
+        px-3
+      ">${value}</td>
     `);
   }
 }

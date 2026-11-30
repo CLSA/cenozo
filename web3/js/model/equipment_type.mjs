@@ -14,11 +14,11 @@ export class CN_model_equipment_type extends CN_base_model {
       },
       columns: {
         name: { title: "Name" },
-        equipment_count: { title: "Inventory", type: "integer" },
-        equipment_new_count: { title: "new", type: "integer" },
-        equipment_loaned_count: { title: "loaned", type: "integer" },
-        equipment_returned_count: { title: "returned", type: "integer" },
-        equipment_lost_count: { title: "lost", type: "integer" },
+        equipment_count: { title: "Inventory", type: "integer", table_prefix: false },
+        equipment_new_count: { title: "New", type: "integer", table_prefix: false },
+        equipment_loaned_count: { title: "Loaned", type: "integer", table_prefix: false },
+        equipment_returned_count: { title: "Returned", type: "integer", table_prefix: false },
+        equipment_lost_count: { title: "Lost", type: "integer", table_prefix: false },
         description: { title: "Description", align: "left" },
       },
       properties: {

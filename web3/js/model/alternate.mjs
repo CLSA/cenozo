@@ -35,6 +35,8 @@ export class CN_model_alternate extends CN_model_base_person {
           title: "Participant",
           type: "typeahead",
           typeahead: CN_model_participant.get_typeahead(),
+          is_constant: () => "view" == this.get_action_name(),
+          is_hidden: () => "add" == this.get_action_name(),
         },
         active: { title: "Active", type: "boolean" },
         first_name: { title: "First Name" },

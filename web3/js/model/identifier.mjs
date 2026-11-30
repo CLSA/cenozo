@@ -24,6 +24,13 @@ export class CN_model_identifier extends CN_base_model {
           title: "Locked",
           type: "boolean",
           help: "If locked then participant identifiers cannot be added, changed or removed.",
+          on_change: async (form_input, valid) => {
+            // run the default behaviour
+            await this.get_action().on_property_change("locked", valid);
+
+            // and also reload the child models
+            this.get_child_model_list().forEach(model => model.run());
+          },
         },
         regex: {
           title: "Format",

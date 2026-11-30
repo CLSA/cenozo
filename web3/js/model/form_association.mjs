@@ -18,6 +18,14 @@ export class CN_model_form_association extends CN_base_model {
       },
     });
   }
+
+  /**
+   * Extend parent method
+   */
+  allow_view() {
+    // force to true since we override viewing in the list's on_row_click() method
+    return true;
+  }
 }
 
 export class CN_list_form_association extends CN_action_list {

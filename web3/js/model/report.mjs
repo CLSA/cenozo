@@ -54,7 +54,7 @@ export class CN_model_report extends CN_base_model {
         format: {
           title: "Format",
           type: "enum",
-          is_constant: () => true,
+          is_constant: () => "view" == this.get_action_name(),
         },
         stage: {
           title: "Status",

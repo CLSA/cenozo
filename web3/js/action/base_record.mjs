@@ -526,6 +526,11 @@ export class CN_action_base_record extends CN_base_action {
         if ("dod" == prop.type && CN_common.is_function(input_config.get_dob)) {
           input_config.get_dob = async () => await prop.get_dob();
         }
+
+        // pass the get_datetime_format function to dod inputs
+        if ("dod" == prop.type && CN_common.is_function(input_config.get_datetime_format)) {
+          input_config.get_datetime_format = async () => await prop.get_datetime_format();
+        }
       } else if ("rank" == prop.type) {
         // define the max rank
         if (!CN_common.is_function(input_config.max_rank)) {

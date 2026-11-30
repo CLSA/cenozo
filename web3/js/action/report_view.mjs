@@ -34,7 +34,7 @@ export class CN_action_report_view extends CN_action_view {
       const response = await CN_api.file(model.get_view_url(null, "api"), mime_type, {}, true);
       CN_common.download_file(
         await response.blob(),
-        response.headers.get('content-disposition').match(/filename=(.*);/)[1],
+        response.headers.get("content-disposition").match(/filename=(.*);/)[1],
       );
     });
     left_btn_group_el.append(download_btn_el);

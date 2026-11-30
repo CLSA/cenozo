@@ -187,9 +187,14 @@ export class CN_input_typeahead extends CN_base_input {
       } else {
         const typeahead = this.get_config("typeahead");
         if (typeahead.open) {
-          // if the typeahead is still open but we haven't focussed on a dropdown item then cancel and close
           if (!document.activeElement.classList.contains("dropdown-item")) {
-            if (CN_common.is_function(typeahead.on_cancel)) typeahead.on_cancel();
+            // if the typeahead is still open then either set the new item or cancel the selection
+            if (typeahead.allow_new) {
+              typeahead.on_select(this, { key: undefined, value: this.get_value() });
+            } else {
+              // ...then cancel and close
+              if (CN_common.is_function(typeahead.on_cancel)) typeahead.on_cancel();
+            }
             this.#dropdown_bs.hide();
           }
         } else if (this.#input_changed) {
@@ -198,9 +203,13 @@ export class CN_input_typeahead extends CN_base_input {
             typeahead.on_select(this, { key: undefined, value: null });
             this.#dropdown_bs.hide();
           } else {
-            // return to the last committed value
-            this.undo_value(true);
-            this.#input_changed = false;
+            if (typeahead.allow_new) {
+              typeahead.on_select(this, { key: undefined, value: this.get_value() });
+            } else {
+              // return to the last committed value
+              this.undo_value(true);
+              this.#input_changed = false;
+            }
           }
         }
       }

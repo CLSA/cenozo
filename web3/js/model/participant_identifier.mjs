@@ -3,6 +3,7 @@ import { CN_action_list } from "../action/list.mjs"
 import { CN_action_view } from "../action/view.mjs"
 import { CN_base_model } from "./base_model.mjs"
 import { CN_model_participant } from "./participant.mjs"
+import { CN_session } from "../session.mjs"
 
 export class CN_model_participant_identifier extends CN_base_model {
   constructor() {
@@ -31,26 +32,54 @@ export class CN_model_participant_identifier extends CN_base_model {
           type: "typeahead",
           typeahead: CN_model_participant.get_typeahead(),
         },
-        value: {
-          title: "Value",
-          is_constant: () => {
-            return (
-              "view" == this.get_action_name() ?
-              this.get_action().get_property_value("locked") :
-              false
-            );
-          },
-        },
-        locked: {
-          meta: { table: "identifier", column: "locked" },
-          is_hidden: () => true,
-        },
-        identifier: {
-          meta: { table: "identifier", column: "name" },
-          is_hidden: () => true,
-        },
+        value: { title: "Value" },
+        locked: { meta: { table: "identifier", column: "locked" }, is_hidden: () => true },
+        identifier: { meta: { table: "identifier", column: "name" }, is_hidden: () => true },
       }
     });
+  }
+
+  /**
+   * Extend parent method
+   */
+  allow_add() {
+    let allow = super.allow_add();
+    if (!allow) return false;
+
+    if ("list" == this.get_action_name()) {
+      const parent_model = this.get_parent_model();
+      allow = "identifier" != parent_model.get_name() || !parent_model.get_action().get_property_value("locked");
+    }
+
+    return allow;
+  }
+
+  /**
+   * Extend parent method
+   */
+  allow_delete() {
+    let allow = super.allow_delete();
+    if (!allow) return false;
+
+    if ("list" == this.get_action_name()) {
+      const parent_model = this.get_parent_model();
+      allow = "identifier" == parent_model.get_name() && !parent_model.get_action().get_property_value("locked");
+    } else if ("view" == this.get_action_name()) {
+      allow = !this.get_action().get_property_value("locked");
+    }
+
+    return allow;
+  }
+
+  /**
+   * Extend parent method
+   */
+  allow_edit() {
+    return (
+      super.allow_edit() &&
+      "view" == this.get_action_name() &&
+      !this.get_action().get_property_value("locked")
+    );
   }
 }
 
@@ -94,5 +123,41 @@ export class CN_view_participant_identifier extends CN_action_view {
     }
 
     return await super.get_text(type);
+  }
+
+  /**
+   * Extends the parent method
+   */
+  _create_footer_element() {
+    const footer_el = super._create_footer_element();
+
+    // add a view-participant button when the parent model isn't the participant
+    const parent_model = this.get_model().get_parent_model();
+    if ("participant" != parent_model.get_name()) {
+      const right_btn_group_el = footer_el.querySelector("div[name=right-btn-group]");
+      const view_participant_btn_el = this.constructor.html(
+        '<button name="view-participant" type="button" class="btn btn-primary">View Participant</button>'
+      );
+      right_btn_group_el.append(view_participant_btn_el);
+      view_participant_btn_el.addEventListener("click", () => {
+        CN_session.navigate_to(
+          `participant/view/${this.get_property_value_for_record("participant_id")}`,
+          { tab: "participant_identifier" },
+        );
+      });
+    }
+
+    if ("identifier" != parent_model.get_name()) {
+      const right_btn_group_el = footer_el.querySelector("div[name=right-btn-group]");
+      const view_identifier_btn_el = this.constructor.html(
+        '<button name="view-identifier" type="button" class="btn btn-primary">View Identifier</button>'
+      );
+      right_btn_group_el.append(view_identifier_btn_el);
+      view_identifier_btn_el.addEventListener("click", () => {
+        CN_session.navigate_to(`identifier/view/${this.get_property_value_for_record("identifier_id")}`);
+      });
+    }
+
+    return footer_el;
   }
 }

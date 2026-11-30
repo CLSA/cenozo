@@ -314,11 +314,9 @@ export class CN_action_view extends CN_action_base_record {
     const right_btn_group_el = footer_el.querySelector("div[name=right-btn-group]");
 
     // create the delete button but don't append it yet
-    this.#delete_btn_el = this.constructor.html(`
-      <button name="delete" type="button" class="btn btn-danger">
-        Delete ${CN_common.uc_words(this.get_model().get_singular())}
-      </button>
-    `);
+    this.#delete_btn_el = this.constructor.html(
+      `<button name="delete" type="button" class="btn btn-danger">Delete</button>`
+    );
     this.#delete_btn_el.addEventListener("click", this.on_delete.bind(this));
 
     // create the back button
@@ -344,13 +342,7 @@ export class CN_action_view extends CN_action_base_record {
 
     // create the list-selector control element
     this.#list_selector_el = CN_element_card.create({
-      header: this.constructor.html(`
-        <div class="d-flex">
-          <div class="flex-grow-1">
-            List Selector
-          </div>
-        </div>
-      `),
+      header: this.constructor.html('<div class="d-flex"><div class="flex-grow-1">List Selector</div></div>'),
       body: null,
       footer: this.constructor.html(`<div class="row gy-2"></div>`),
     });
