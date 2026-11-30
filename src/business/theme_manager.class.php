@@ -72,7 +72,12 @@ class theme_manager extends \cenozo\singleton
 
       $this->theme_color_list[$type][$fraction] = [
         'dec' => sprintf( '%d, %d, %d', $r, $g, $b ),
-        'hex' => sprintf( '#%s%s%s', dechex( $r ), dechex( $g ), dechex( $b ) ),
+        'hex' => sprintf(
+          '#%s%s%s',
+          str_pad( dechex( $r ), 2, "0", STR_PAD_LEFT),
+          str_pad( dechex( $g ), 2, "0", STR_PAD_LEFT),
+          str_pad( dechex( $b ), 2, "0", STR_PAD_LEFT)
+        ),
       ];
     }
 
