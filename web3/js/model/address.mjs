@@ -15,7 +15,7 @@ export class CN_model_address extends CN_model_traceable {
       columns: {
         rank: { title: "Rank", type: "rank" },
         city: { title: "City" },
-        region: { column: "region.name", title: "Region" },
+        region: { title: "Region", table_prefix: false },
         active: { title: "Active", type: "boolean" },
         available: {
           title: "Available",
@@ -42,9 +42,21 @@ export class CN_model_address extends CN_model_traceable {
           },
           is_constant: () => "view" == this.get_action_name(),
         },
-        address1: { title: "Address Line 1", type: "string" },
-        address2: { title: "Address Line 2", type: "string" },
-        city: { title: "City", type: "string", },
+        address1: {
+          title: "Address Line 1",
+          type: "string",
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_address"),
+        },
+        address2: {
+          title: "Address Line 2",
+          type: "string",
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_address"),
+        },
+        city: {
+          title: "City",
+          type: "string",
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_address"),
+        },
         region_id: {
           title: "Region",
           type: "enum",
@@ -70,6 +82,7 @@ export class CN_model_address extends CN_model_traceable {
           title: "Region",
           type: "string",
           is_hidden: () => !this.get_action().get_property_value("international"),
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_address"),
           help: "International regions are unrestricted and are not automatically set by the postcode.",
         },
         international_country_id: {
@@ -77,10 +90,12 @@ export class CN_model_address extends CN_model_traceable {
           type: "typeahead",
           typeahead: CN_model_country.get_typeahead(),
           is_hidden: () => !this.get_action().get_property_value("international"),
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_address"),
         },
         postcode: {
           title: "Postcode",
           type: "string",
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_address"),
           help: 'Non-international postal codes must be in "A1A 1A1" format, zip codes in "01234" format.',
         },
         timezone_offset: {

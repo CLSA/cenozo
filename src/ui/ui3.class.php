@@ -499,6 +499,19 @@ class ui3 extends \cenozo\base_object
     $module = $this->get_module( 'relation_type' );
     if( !is_null( $module ) ) $module->add_child( 'relation' );
 
+    $module = $this->get_module( 'role' );
+    if( !is_null( $module ) )
+    {
+      $module->add_choose( 'alternate_consent_type' );
+      $module->add_choose( 'alternate_type' );
+      $module->add_choose( 'consent_type' );
+      $module->add_choose( 'event_type' );
+      $module->add_choose( 'hold_type' );
+      $module->add_choose( 'overview' );
+      $module->add_choose( 'proxy_type' );
+      $module->add_choose( 'report_type' );
+    }
+
     $module = $this->get_module( 'report_type' );
     if( !is_null( $module ) )
     {
@@ -599,6 +612,7 @@ class ui3 extends \cenozo\base_object
     $this->add_menu_item( 'list', 'Notations', 'notation' );
     $this->add_menu_item( 'list', 'Participants', 'participant' );
     $this->add_menu_item( 'list', 'Proxy Types', 'proxy_type' );
+    $this->add_menu_item( 'list', 'Roles', 'role' );
     $this->add_menu_item( 'list', 'Settings', 'setting' );
     $this->add_menu_item( 'list', 'Studies', 'study' );
     $this->add_menu_item( 'list', 'Trace Types', 'trace_type' );

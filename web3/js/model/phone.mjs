@@ -1,4 +1,5 @@
 import { CN_model_traceable, CN_add_traceable, CN_list_traceable, CN_view_traceable } from "./traceable_model.mjs"
+import { CN_session } from "../session.mjs"
 
 export class CN_model_phone extends CN_model_traceable {
   constructor() {
@@ -40,8 +41,16 @@ export class CN_model_phone extends CN_model_traceable {
           is_constant: () => "view" == this.get_action_name(),
         },
         rank: { title: "Rank", type: "rank" },
-        type: { title: "Type", type: "enum" },
-        number: { title: "Number", help: "If not international then must be in 000-000-0000 format." },
+        type: {
+          title: "Type",
+          type: "enum",
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_phone"),
+        },
+        number: {
+          title: "Number",
+          help: "If not international then must be in 000-000-0000 format.",
+          is_constant: () => "view" == this.get_action_name() && !CN_session.get("role", "edit_phone"),
+        },
         note: { title: "Note", type: "text" },
       },
     });

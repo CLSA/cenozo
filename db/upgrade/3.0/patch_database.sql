@@ -10,6 +10,7 @@ SOURCE study_phase.sql
 SOURCE study_phase_status.sql
 SOURCE address.sql
 SOURCE postcode.sql
+SOURCE role.sql
 
 SOURCE update_version_number.sql
 

@@ -14,7 +14,7 @@ $settings = array();
 
 // framework software version (is never overridded by the application's ini file)
 $settings['general']['cenozo_version'] = '3.0';
-$settings['general']['cenozo_build'] = '1f2feeb1';
+$settings['general']['cenozo_build'] = '004ef942';
 
 // when set to true all operations are disabled
 $settings['general']['maintenance_mode'] = false;

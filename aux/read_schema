@@ -35,7 +35,7 @@ if( 3 != $argc )
     "  Username: the username required to connect to\n".
     "  Database: the name of a %s database to read a schema from\n",
     APP_NAME
-  );  
+  );
   exit( 1 );
 }
 

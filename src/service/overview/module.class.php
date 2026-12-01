@@ -68,8 +68,11 @@ class module extends \cenozo\service\site_restricted_module
     $modifier->where(
       'application_type_has_overview.application_type_id', '=', $db_application->application_type_id );
 
-    // restrict by role
-    $modifier->join( 'role_has_overview', 'overview.id', 'role_has_overview.overview_id' );
-    $modifier->where( 'role_has_overview.role_id', '=', $db_role->id );
+    if( false === $this->get_argument( 'choosing', false ) )
+    {
+      // restrict by role
+      $modifier->join( 'role_has_overview', 'overview.id', 'role_has_overview.overview_id' );
+      $modifier->where( 'role_has_overview.role_id', '=', $db_role->id );
+    }
   }
 }

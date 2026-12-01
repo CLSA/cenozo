@@ -33,13 +33,16 @@ cenozoApp.defineModule({
       function (CnBaseModelFactory, CnRoleListFactory, CnSession) {
         var object = function (root) {
           CnBaseModelFactory.construct(this, module);
-          this.listModel = CnRoleListFactory.instance(this);
-
-          this.getServiceCollectionPath = function (ignoreParent) {
-            return !ignoreParent && "application" == this.getSubjectFromState()
-              ? "application_type/name=" + CnSession.application.type + "/role"
-              : this.$$getServiceCollectionPath(ignoreParent);
-          };
+          angular.extend(this, {
+            listModel: CnRoleListFactory.instance(this),
+            getViewEnabled: function () { return false; },
+            getEditEnabled: function () { return false; },
+            getServiceCollectionPath: function (ignoreParent) {
+              return !ignoreParent && "application" == this.getSubjectFromState()
+                ? "application_type/name=" + CnSession.application.type + "/role"
+                : this.$$getServiceCollectionPath(ignoreParent);
+            },
+          });
         };
 
         return {

@@ -98,6 +98,8 @@ class get extends \cenozo\service\service
       $role_sel->add_column( 'name' );
       $role_sel->add_column( 'tier' );
       $role_sel->add_column( 'all_sites' );
+      $role_sel->add_column( 'edit_address' );
+      $role_sel->add_column( 'edit_phone' );
 
       $site_sel = lib::create( 'database\select' );
       $site_sel->from( 'site' );
