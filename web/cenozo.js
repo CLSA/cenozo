@@ -6295,8 +6295,8 @@
               // start by getting the data from the parent model using the column restrict lists
               var data = this.parentModel.getServiceData("list", this.columnRestrictLists);
               if (angular.isUndefined(data.modifier)) data.modifier = {};
-              data.modifier.limit = CnSession.application.listRowSize;
-              data.modifier.offset = (currentPage - 1) * CnSession.application.listRowSize;
+              data.modifier.limit = this.paginationModel.itemsPerPage;
+              data.modifier.offset = (currentPage - 1) * this.paginationModel.itemsPerPage;
               if (this.parentModel.getChooseEnabled() && this.chooseMode) data.choosing = 1;
 
               // add the table prefix to the column if there isn't already a prefix
