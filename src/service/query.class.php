@@ -87,6 +87,8 @@ class query extends read
       $this->headers['X-Limit'] = $this->modifier->get_limit();
       $this->headers['X-Offset'] = $this->modifier->get_offset();
       $this->headers['X-Total'] = $this->get_record_count();
+      if( $this->get_argument( 'choosing', false ) )
+        $this->headers['X-Chosen-Total'] = $this->get_chosen_record_count();
       if( !$this->get_argument( 'count', false ) ) $this->set_data( $this->get_record_list() );
     }
   }
@@ -107,6 +109,21 @@ class query extends read
     return is_null( $parent_record ) || $this->get_argument( 'choosing', false ) ?
            $record_class_name::count( $modifier ) :
            $parent_record->$parent_record_method( $modifier );
+  }
+
+  /**
+   * Extends parent method
+   */
+  protected function get_chosen_record_count()
+  {
+    $parent_record = $this->get_parent_record();
+    $parent_record_method = sprintf( 'get_%s_count', $this->get_leaf_subject() );
+    $modifier = clone $this->modifier;
+
+    // find aliases in the select and translate them in the modifier
+    $this->select->apply_aliases_to_modifier( $modifier );
+
+    return $parent_record->$parent_record_method( $modifier );
   }
 
   /**

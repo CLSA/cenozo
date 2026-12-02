@@ -11,6 +11,7 @@ export class CN_action_list extends CN_base_action {
   #columns;
   #records = [];
   #total_records = null;
+  #total_chosen_records = null;
   #current_page = 1;
   #is_choosing = false;
   #choose_list = {};
@@ -259,14 +260,20 @@ export class CN_action_list extends CN_base_action {
   }
 
   /**
+   * Returns the record count
+   * @return integer
+   */
+  get_record_chosen_count() {
+    return this.#total_chosen_records;
+  }
+
+  /**
    * Returns the formatted record count (eg: [num] followed by * if the table is filtered)
    * @return string
    */
   get_formatted_record_count() {
-    return (
-      `[${null === this.#total_records ? "..." : this.#total_records}]` +
-      (this.has_column_filters() ? "*" : "")
-    );
+    const total = this.#is_choosing ? this.#total_chosen_records : this.#total_records;
+    return `[${null === total ? "..." : total}]${this.has_column_filters() ? "*" : ""}`;
   }
 
   /**
@@ -445,6 +452,7 @@ export class CN_action_list extends CN_base_action {
     const response = await CN_api.get(this.get_on_load_path(), this.get_on_load_parameters(), true);
 
     this.#total_records = Number(response.headers.get("X-Total"));
+    this.#total_chosen_records = this.#is_choosing ? Number(response.headers.get("X-Chosen-Total")) : null;
     const filters = this.has_column_filters();
 
     // replace the records at the current page with the returned records
