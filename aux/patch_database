@@ -17,7 +17,11 @@ $patch_dir = sprintf( 'db/upgrade/%s', $patch_version );
 if( '/aux' == substr( getcwd(), -4 ) ) chdir( '..' );
 require_once 'settings.local.ini.php';
 define( 'INSTANCE', $settings['general']['framework_name'] );
-define( 'USER', substr( $settings['db']['database_prefix'], 0, -1 ) );
+define( 'USER',
+  array_key_exists( 'username', $settings['db'] ) ?
+  $settings['db']['username'] :
+  substr( $settings['db']['database_prefix'], 0, -1 )
+);
 define( 'HOST', $settings['db']['server'] );
 define( 'DATABASE', sprintf( '%s%s', $settings['db']['database_prefix'], INSTANCE ) );
 
