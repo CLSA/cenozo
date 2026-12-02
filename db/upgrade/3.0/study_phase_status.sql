@@ -10,7 +10,17 @@ CREATE PROCEDURE patch_study_phase_status()
     WHERE table_schema = DATABASE()
     AND table_name = "study_phase_status";
 
-    IF @test = 0 THEN
+    SELECT COUNT(*) INTO @participant
+    FROM information_schema.TABLES
+    WHERE table_schema = DATABASE()
+    AND table_name = "participant";
+
+    SELECT COUNT(*) INTO @study_phase
+    FROM information_schema.TABLES
+    WHERE table_schema = DATABASE()
+    AND table_name = "study_phase";
+
+    IF @test = 0 AND @participant = 1 AND @study_phase = 1 THEN
       CREATE TABLE study_phase_status (
         id int(10) unsigned NOT NULL AUTO_INCREMENT,
         update_timestamp timestamp NOT NULL DEFAULT current_timestamp()
