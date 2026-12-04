@@ -290,7 +290,6 @@ export class CN_action_list extends CN_base_action {
   async on_delete(record) {
     // first confirm
     const modal = new CN_modal_confirm({
-      title: "Please Confirm",
       message: `Are you sure you wish to delete the ${this.get_model().get_singular()} record?`,
     });
 

@@ -167,7 +167,6 @@ export class CN_action_view extends CN_action_base_record {
   async on_delete() {
     // first confirm
     const response = await CN_modal_confirm.create_and_open({
-      title: "Please Confirm",
       message: `Are you sure you wish to delete this ${this.get_model().get_singular()}?`,
     });
 

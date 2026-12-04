@@ -151,7 +151,6 @@ export class CN_list_traceable extends CN_action_list {
 
     // first confirm
     const modal = new CN_modal_confirm({
-      title: "Please Confirm",
       message: `Are you sure you wish to delete the ${this.get_model().get_singular()} record?`,
     });
 
@@ -208,7 +207,6 @@ export class CN_view_traceable extends CN_action_view {
 
     // first confirm
     const modal = new CN_modal_confirm({
-      title: "Please Confirm",
       message: `Are you sure you wish to delete this ${this.get_model().get_singular()}?`,
     });
 
