@@ -106,9 +106,9 @@ export class CN_view_collection extends CN_action_view {
    * Extend parent method to change the user's child title
    */
   get_selector_child_list() {
-    const child_list = super.get_selector_child_list();
-    const child = child_list.find(child => "user" == child.model.get_name());
-    if (child) child.title = "User Control List";
-    return child_list;
+    return super.get_selector_child_list().map(child => {
+      if ("user" == child.model.get_name()) child.title = "User Control List";
+      return child;
+    }).sort((a, b) => a.title > b.title);
   }
 }

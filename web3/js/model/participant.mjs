@@ -519,7 +519,7 @@ export class CN_view_participant extends CN_view_base_person {
       // make participant identifier title more user friendly
       if ("participant_identifier" == child.model.get_name()) child.title = "Identifier";
       return child;
-    }).sort((a,b) => a.title>b.title);
+    }).sort((a, b) => a.title > b.title);
   }
 
   /**

@@ -442,7 +442,7 @@ export class CN_history_base_person extends CN_base_action {
         });
       }
     }
-    this.#category_list.sort((a,b) => a.subject > b.subject);
+    this.#category_list.sort((a, b) => a.subject > b.subject);
   }
 
   /**
@@ -450,7 +450,7 @@ export class CN_history_base_person extends CN_base_action {
    */
   add_category(category) {
     this.#category_list.push(category);
-    this.#category_list.sort((a,b) => a.subject > b.subject);
+    this.#category_list.sort((a, b) => a.subject > b.subject);
   }
 
   /**
@@ -509,7 +509,7 @@ export class CN_history_base_person extends CN_base_action {
     // load all category data, running all async get_data() functions in parallel
     this.#data_list = (await Promise.all(this.#category_list.map(category => category.get_data())))
       .reduce((list, a) => { list = list.concat(a); return list; }, [])
-      .sort((a,b) => new Date(a.datetime) < new Date(b.datetime));
+      .sort((a, b) => new Date(a.datetime) < new Date(b.datetime));
   }
 
   /**

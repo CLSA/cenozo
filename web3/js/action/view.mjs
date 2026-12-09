@@ -20,6 +20,9 @@ export class CN_action_view extends CN_action_base_record {
 
   /**
    * Returns a list of all child models for the list selector
+   * Note: extend this model to change the child's title in the selector, making sure to re-sort the result
+   * after changing any titles.  To change child children are included use the model's get_child_model_list()
+   * method instead.
    * @return [model]
    */
   get_selector_child_list() {
@@ -29,7 +32,7 @@ export class CN_action_view extends CN_action_base_record {
         model: model,
       });
       return list;
-    }, []).sort((a,b) => a.title>b.title);
+    }, []).sort((a, b) => a.title > b.title);
   }
 
   /**

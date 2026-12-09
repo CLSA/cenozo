@@ -51,7 +51,7 @@ export class CN_list_search_result extends CN_action_list {
       value: "Search",
       class: "col-sm-1",
     });
-    CN_input_string.append(query_el.querySelector("div.row"),{
+    CN_input_string.append(query_el.querySelector("div.row"), {
       id: id,
       class: "col-sm-11",
       get_default: () => this.get_query_parameter("q"),

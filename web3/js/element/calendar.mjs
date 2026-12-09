@@ -73,7 +73,7 @@ export class CN_element_calendar extends CN_base_element {
     this.#events.filter(event => event.tooltip).forEach(event => event.tooltip.dispose());
 
     // sort the events
-    this.#events = events.sort((a,b) => a.date > b.date);
+    this.#events = events.sort((a, b) => a.date > b.date);
 
     // determine which events overlap
     let last_event = null, overlap_event = null;
@@ -633,7 +633,7 @@ export class CN_element_calendar extends CN_base_element {
         const cell_td_el = this.#create_cell_element(date);
         cell_td_el.setAttribute("width", "14.286%");
         cell_td_el.classList.add(0 == hour_index % 2 ? "border-bottom-0" : "border-top-0");
-        if ([0,6].includes(day_index)) cell_td_el.classList.add("bg-light");
+        if ([0, 6].includes(day_index)) cell_td_el.classList.add("bg-light");
         body_tr_el.append(cell_td_el);
 
         // move to the next day of the week

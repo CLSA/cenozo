@@ -224,7 +224,7 @@ export class CN_model_user extends CN_base_model {
               alias: "key",
             }, {
               table: "user",
-              column: 'CONCAT(user.first_name," ",user.last_name," (",user.name,")")',
+              column: 'CONCAT(user.first_name, " ", user.last_name, " (", user.name, ")")',
               alias: "value",
               table_prefix: false,
             }],
@@ -237,7 +237,7 @@ export class CN_model_user extends CN_base_model {
               { column: "user.name", operator: "like", value: `%${value}%`, or: true },
               { bracket: true, open: false },
             ],
-            order: 'CONCAT(user.first_name," ",user.last_name," (",user.name,")")',
+            order: 'CONCAT(user.first_name, " ", user.last_name, " (", user.name, ")")',
             limit: 20,
           },
         }, params);
