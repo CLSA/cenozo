@@ -1,5 +1,5 @@
 import { CN_base_object } from "../base_object.mjs"
-import { CN_input_audio_url } from "./audio_url.mjs"
+import { CN_input_audio } from "./audio.mjs"
 import { CN_input_boolean } from "./boolean.mjs"
 import { CN_input_color } from "./color.mjs"
 import { CN_input_date } from "./date.mjs"
@@ -30,7 +30,7 @@ export class CN_input extends CN_base_object {
    * ADD DOCS
    */
   static create_input(type, parent_el, config) {
-    if ("audio_url" == type) return new CN_input_audio_url(parent_el, config);
+    if ("audio" == type) return new CN_input_audio(parent_el, config);
     if ("boolean" == type) return new CN_input_boolean(parent_el, config);
     if ("color" == type) return new CN_input_color(parent_el, config);
     if ("date" == type) return new CN_input_date(parent_el, config);
