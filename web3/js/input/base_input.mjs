@@ -22,7 +22,7 @@ export class CN_base_input extends CN_base_element {
   #error_div_el;
   #postfix_div_el;
   #undo_btn_el;
-  #event_listeners = true;
+  #input_event_listeners_active = true;
 
   /**
    * Base class for all inputs
@@ -77,15 +77,15 @@ export class CN_base_input extends CN_base_element {
   /**
    * ADD DOCS
    */
-  get_event_listeners() {
-    return this.#event_listeners;
+  get_input_event_listeners_active() {
+    return this.#input_event_listeners_active;
   }
 
   /**
    * ADD DOCS
    */
-  set_event_listeners(enable) {
-    this.#event_listeners = enable;
+  set_input_event_listeners_active(enable) {
+    this.#input_event_listeners_active = enable;
   }
 
   /**
@@ -420,7 +420,7 @@ export class CN_base_input extends CN_base_element {
 
     this.update();
 
-    if (this.#event_listeners) {
+    if (this.#input_event_listeners_active) {
       // only listen to focus events if there's a function to do so with
       if (this.has_config("on_focus")) {
         this.#control_el.addEventListener("focus", () => this.get_config("on_focus")(this));

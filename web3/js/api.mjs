@@ -122,7 +122,7 @@ export class CN_api extends CN_base_object {
 
       if (306 == response.status && body) {
         error.title = "Please Note";
-        error.message = JSON.parse(body);
+        error.message = CN_common.nl_to_br(JSON.parse(body));
       } else {
         let message = null;
         if (403 == response.status) {

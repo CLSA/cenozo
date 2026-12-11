@@ -136,8 +136,13 @@ export class CN_base_element extends CN_base_object {
     if (null != name) el.setAttribute("name", name);
     const class_list = this.get_config("class");
     if (null != class_list) el.classList = class_list;
-    const style = this.get_config("style");
-    if (null != style) el.style = style;
+    let style = this.get_config("style");
+    if (CN_common.is_string(style)) style = JSON.decode(style);
+    if (CN_common.is_object(style)) {
+      for (const prop in style) {
+        el.style[prop] = style[prop];
+      }
+    }
 
     return el;
   }

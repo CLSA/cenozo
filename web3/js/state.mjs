@@ -58,7 +58,8 @@ export class CN_state extends CN_base_object {
           this.#element.value = "";
         }
       } else if ("audio" == this.#element.localName) {
-        this.#element.src = this.get();
+        const value = this.get();
+        this.#element.src = null == value ? "" : value;
       } else {
         this.#element.value = this.get();
       }

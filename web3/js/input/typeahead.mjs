@@ -49,8 +49,8 @@ export class CN_input_typeahead extends CN_base_input {
 
     super(parent_el, {...default_config, ...config});
 
-    // prevent the base class from adding event listeners (alternative events listened to below)
-    this.set_event_listeners(false);
+    // prevent the base class from adding input event listeners (alternative events listened to below)
+    this.set_input_event_listeners_active(false);
   }
 
   /**
