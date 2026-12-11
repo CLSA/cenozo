@@ -115,7 +115,7 @@ export class CN_element_time_picker extends CN_base_element {
     let time_string = CN_common.format_time(this.get_time_as_date(), this.get_config("show_seconds"));
     if (this.get_config("tz")) {
       const tz = Intl.DateTimeFormat(
-        'en-CA',
+        "en-CA",
         { timeZone: CN_session.get("user", "timezone"), timeZoneName: "short" }
       ).formatToParts(CN_common.get_date()).find(o => o.type == "timeZoneName").value;
       time_string += ` ${tz}`;

@@ -114,7 +114,7 @@ export class CN_action_upload extends CN_base_action {
    * Extend parent method
    */
   _create_body_element() {
-    const body_el = this.constructor.html('<div></div>');
+    const body_el = this.constructor.html("<div></div>");
 
     // add the file input
     const row_el = this.constructor.html('<div class="row mx-1 pb-2"></div>');

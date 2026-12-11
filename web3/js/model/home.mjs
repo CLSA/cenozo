@@ -160,7 +160,7 @@ export class CN_model_home extends CN_base_model {
     }, true); // return the response instead of the body
 
     this.#system_message_list = JSON.parse(await response.text());
-    this.#uptime = response.headers.get('X-Uptime');
+    this.#uptime = response.headers.get("X-Uptime");
 
     this.update_element();
   }

@@ -64,7 +64,7 @@ export class CN_view_overview extends CN_action_view {
    * Override this method to create an overview-specific placeholder
    */
   _create_placeholder_element() {
-    const el = this.constructor.html('<div></div>');
+    const el = this.constructor.html("<div></div>");
     const card = CN_element_card.append(el, {
       header: this.constructor.html(`<span class="placeholder col-${Math.ceil(Math.random()*3)+3}"></span>`),
       body: "",
@@ -83,7 +83,7 @@ export class CN_view_overview extends CN_action_view {
 
     for (let row = 0; row < 12; row++) {
       body_el.append(this.constructor.html(`
-        <div class="row p-1 ${1 == row%2 ? 'bg-dark-subtle' : ''}">
+        <div class="row p-1 ${1 == row%2 ? "bg-dark-subtle" : ""}">
           <label class="col placeholder-glow">
             <span class="placeholder col-${Math.ceil(Math.random()*3)+6}"></span>
           </label>
@@ -247,7 +247,7 @@ export class CN_view_overview extends CN_action_view {
         const stripe = 1 == parent_el.children.length%2;
 
         const child_el = this.constructor.html(`
-          <div class="row me-1 p-1 ${stripe ? 'bg-dark-subtle' : ''}">
+          <div class="row me-1 p-1 ${stripe ? "bg-dark-subtle" : ""}">
             <label class="col fw-bold">${node.label}</label>
             <div class="col text-end">${node.value}</div>
           </div>

@@ -129,7 +129,7 @@ export class CN_common {
    * @return string
    */
   static get_random_hex_identifier(length = 4) {
-    return this.get_list_of_numbers(length).map(() => Math.floor(Math.random()*16).toString(16)).join('');
+    return this.get_list_of_numbers(length).map(() => Math.floor(Math.random()*16).toString(16)).join("");
   }
 
   /**
@@ -394,7 +394,7 @@ export class CN_common {
       return null;
     }
 
-    return new Intl.DateTimeFormat('en-CA', options).format(date);
+    return new Intl.DateTimeFormat("en-CA", options).format(date);
   }
 
   /**
@@ -441,7 +441,7 @@ export class CN_common {
 
     let parts = [];
     if (include_date) {
-      parts.push(new Intl.DateTimeFormat('en-CA', options).format(value));
+      parts.push(new Intl.DateTimeFormat("en-CA", options).format(value));
     }
     if (include_time) {
       parts.push(this.format_time(value, this.is_datetime_type(format, "second"), am_pm));

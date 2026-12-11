@@ -62,9 +62,9 @@ export class CN_model_participant extends CN_model_base_person {
             honorific: {
               title: "Honorific",
               help: `
-                <span class='fw-bold'>English examples:</span>
+                <span class="fw-bold">English examples:</span>
                 Mr. Mrs. Miss Ms. Dr. Prof. Br. Sr. Fr. Rev. Pr.<br/>
-                <span class='fw-bold'>Exemples français:</span>
+                <span class="fw-bold">Exemples français:</span>
                 M. Mme Dr Dre Prof. F. Sr P. Révérend Pasteur Pasteure Me
               `,
             },
@@ -924,7 +924,7 @@ export class CN_multiedit_participant extends CN_base_action {
         const select_el = this.constructor.html(
           '<select class="form-select mb-3" name="participant_column_select"></select>'
         );
-        select_el.append(this.constructor.html('<option>Select which column to edit</option>'));
+        select_el.append(this.constructor.html("<option>Select which column to edit</option>"));
         for (const p in mod.properties) {
           if (!this.#selected_participant_properties.includes(p)) {
             const prop = mod.properties[p];

@@ -269,7 +269,7 @@ export class CN_base_element extends CN_base_object {
 
     // some elements can't be created with the dom parser, so create it using createElement() instead
     if (html.match(/^<t[drbhf]/)) {
-      const template = document.createElement('template');
+      const template = document.createElement("template");
       template.innerHTML = html;
       return template.content.firstElementChild;
     }

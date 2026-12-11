@@ -39,7 +39,7 @@ export class CN_model_custom_report extends CN_base_model {
       const response = await CN_api.file(`custom_report/${id}`, "text/csv", { file: "report" }, true);
       CN_common.download_file(
         await response.blob(),
-        response.headers.get('content-disposition').match(/filename=(.*);/)[1],
+        response.headers.get("content-disposition").match(/filename=(.*);/)[1],
       );
     });
   }

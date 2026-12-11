@@ -69,7 +69,7 @@ export class CN_input_text extends CN_base_input {
       const min_height = this.get_config("rows") * 28;
       const height = control_el.scrollHeight;
       control_el.style.height = "";
-      control_el.style.height = (height < min_height ? min_height : height) + 'px';
+      control_el.style.height = (height < min_height ? min_height : height) + "px";
     }
   }
 }

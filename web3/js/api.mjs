@@ -4,34 +4,34 @@ import { CN_modal_message } from "./modal/message.mjs"
 import { CN_session } from "./session.mjs"
 
 const SELECT_SHORT_NAMES = {
-  alias: 'a',
-  column: 'c',
-  distinct: 'd',
-  from: 'f',
-  table_prefix: 'p',
-  table: 't',
+  alias: "a",
+  column: "c",
+  distinct: "d",
+  from: "f",
+  table_prefix: "p",
+  table: "t",
 };
 const SELECT_LONG_NAMES = {};
 for (const long in SELECT_SHORT_NAMES) SELECT_LONG_NAMES[SELECT_SHORT_NAMES[long]] = long;
 
 const MODIFIER_SHORT_NAMES = {
-  alias: 'a',
-  bracket: 'b',
-  column: 'c',
-  having: 'h',
-  join: 'j',
-  limit: 'l',
-  open: 'n',
-  order: 'o',
-  offset: 'off',
-  onleft: 'onl',
-  operator: 'op',
-  onright: 'onr',
-  prepend: 'p',
-  table: 't',
-  type: 'tp',
-  value: 'v',
-  where: 'w',
+  alias: "a",
+  bracket: "b",
+  column: "c",
+  having: "h",
+  join: "j",
+  limit: "l",
+  open: "n",
+  order: "o",
+  offset: "off",
+  onleft: "onl",
+  operator: "op",
+  onright: "onr",
+  prepend: "p",
+  table: "t",
+  type: "tp",
+  value: "v",
+  where: "w",
 };
 const MODIFIER_LONG_NAMES = {};
 for (const long in MODIFIER_SHORT_NAMES) MODIFIER_LONG_NAMES[MODIFIER_SHORT_NAMES[long]] = long;
@@ -71,9 +71,9 @@ export class CN_api extends CN_base_object {
     const response = await fetch(url, options);
 
     // validate the user's session status
-    const site_id = response.headers.get('X-Site');
-    const user_id = response.headers.get('X-User');
-    const role_id = response.headers.get('X-Role');
+    const site_id = response.headers.get("X-Site");
+    const user_id = response.headers.get("X-User");
+    const role_id = response.headers.get("X-Role");
 
     if (null == user_id) {
       // the session has expired, reload the page to bring the user back to the login screen
@@ -203,7 +203,7 @@ export class CN_api extends CN_base_object {
     }
 
     const response = await this.get(path, params, true);
-    return Number(response.headers.get('X-Total'));
+    return Number(response.headers.get("X-Total"));
   }
 
   /**

@@ -323,7 +323,7 @@ export class CN_base_model extends CN_base_object {
           },
           modifier: {
             where: { column: "name", operator: "like", value: `%${value}%` },
-            order: 'name',
+            order: "name",
             limit: 20,
           },
         }, params);

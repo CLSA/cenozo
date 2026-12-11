@@ -230,7 +230,7 @@ export class CN_action_calendar extends CN_base_action {
    * Extends parent method
    */
   _create_body_element() {
-    const body_el = this.constructor.html('<div></div>');
+    const body_el = this.constructor.html("<div></div>");
 
     this.#calendar.set_parent_element(body_el);
     body_el.append(this.#calendar.get_element());

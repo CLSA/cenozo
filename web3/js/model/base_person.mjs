@@ -125,7 +125,7 @@ export class CN_history_base_person extends CN_base_action {
               row.address1,
               row.address2,
               `${row.city}, ${row.region}, ${row.country}, ${row.postcode}`,
-              row.international ? '(international)' : null,
+              row.international ? "(international)" : null,
             ].filter(x => null != x).join("\n"),
           }));
         } catch (error) {

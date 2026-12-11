@@ -32,7 +32,7 @@ export class CN_model_equipment extends CN_base_model {
         active: {
           title: "Active",
           type: "boolean",
-          help: 'Only active equipment can be selected by Pine\'s equipment type questions.',
+          help: "Only active equipment can be selected by Pine's equipment type questions.",
         },
         site_id: {
           title: "Site",

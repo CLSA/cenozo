@@ -152,7 +152,7 @@ class session extends CN_base_object {
         // check if the application has a home model and if not use the framework's model instead
         let { CN_model_home } = await import(`${ROOT_URL}/js/model/home.mjs`);
         if (!CN_model_home) {
-          const response = await import('./model/home.mjs');
+          const response = await import("./model/home.mjs");
           CN_model_home = response.CN_model_home;
         }
         leaf_model = new CN_model_home();
@@ -499,7 +499,7 @@ class session extends CN_base_object {
       let root_name_action = root_name && root_action_name ? `${root_name}.${root_action_name}` : null;
       // reports all have the same action name, so add the report-type identifier
       if ("report_type.view" == root_name_action) {
-        root_name_action += '.' + this.get_root_model().get_identifier();
+        root_name_action += "." + this.get_root_model().get_identifier();
       }
 
       let menu_btn_el = this.#menu_el.querySelector(`button[name="${root_name_action}"]`);
@@ -624,7 +624,7 @@ class session extends CN_base_object {
       // If the user's selected TZ does not match their computer then offset the time
       const datetime = CN_common.format_time(CN_common.get_date());
       const tz = Intl.DateTimeFormat(
-        'en-CA',
+        "en-CA",
         { timeZone: this.#data.user.timezone, timeZoneName: "short" }
       ).formatToParts(CN_common.get_date()).find(o => o.type == "timeZoneName").value;
       time_el.innerHTML = `${datetime} ${tz}`;

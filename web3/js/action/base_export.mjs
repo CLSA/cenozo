@@ -324,7 +324,7 @@ export class CN_action_base_export extends CN_base_action {
       id: "add_column",
       required: true,
       class: "flex-fill me-3",
-      get_default: () => 'uid',
+      get_default: () => "uid",
       enum: { values: this.#tables.participant.column_enum_list },
       on_change: this.#update_add_form_inputs.bind(this, "column"),
     });
