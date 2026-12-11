@@ -21,6 +21,7 @@ export class CN_input_audio extends CN_base_input {
   #analyser = null;
   #input_volume = 0;
   #input_volume_promise = null;
+  #chunks = null;
 
   // for ogg format
   #media_recorder = null;
@@ -28,8 +29,18 @@ export class CN_input_audio extends CN_base_input {
   // for wav format
   #channel_count = 1;
   #bits_per_sample = 16;
-  #chunks = [];
   #processor = null;
+
+  constructor(parent_el, config = {}) {
+    super(parent_el, {
+      ...{
+        record_text: "Record",
+        re_record_text: "Re-Record",
+        stop_text: "Stop",
+      },
+      ...config,
+    });
+  }
 
   // getters and setters
   get_audio_type() { return this.#audio_type; }
@@ -37,6 +48,7 @@ export class CN_input_audio extends CN_base_input {
     if (!["ogg", "wav"].includes(type)) throw new Error(`Tried to set invalid audio input type "${type}"`);
     this.#audio_type = type;
   }
+  get_recording_in_progress() { return this.#recording_in_progress; }
 
   /**
    * Extent parent method
@@ -52,7 +64,11 @@ export class CN_input_audio extends CN_base_input {
   update_element() {
     super.update_element();
 
-    this.#record_btn_el.querySelector("span").innerHTML = this.#recording_in_progress ? "Stop" : "Record";
+    this.#record_btn_el.querySelector("span").innerHTML = (
+      this.#recording_in_progress ? this.get_config("stop_text") :
+      this.get_value() ? this.get_config("re_record_text") :
+      this.get_config("record_text")
+    );
     this.#record_btn_el.querySelector("i").classList.replace(
       this.#recording_in_progress ? "bi-record2-fill" : "bi-stop-fill",
       this.#recording_in_progress ? "bi-stop-fill" : "bi-record2-fill"
@@ -85,6 +101,9 @@ export class CN_input_audio extends CN_base_input {
       }
     }
     await super.set_value(value, value_for_record);
+
+    // we need to update the record button's text
+    this.update_element();
   }
 
   /**
@@ -112,7 +131,7 @@ export class CN_input_audio extends CN_base_input {
     `);
     this.#record_btn_el.addEventListener("click", async () => {
       if (this.#recording_in_progress) {
-        this.#stop_recording();
+        await this.#stop_recording();
       } else {
         await this.#start_recording();
       }
@@ -152,7 +171,7 @@ export class CN_input_audio extends CN_base_input {
 
       // make sure we have an audio media device
       await navigator.mediaDevices.getUserMedia({ audio: true });
-      let device_response = await navigator.mediaDevices.enumerateDevices();
+      const device_response = await navigator.mediaDevices.enumerateDevices();
       if (0 == device_response.length || !device_response[0].deviceId) {
         throw new Error("No audio media device found.");
       }
@@ -176,19 +195,15 @@ export class CN_input_audio extends CN_base_input {
       const stream = await navigator.mediaDevices.getUserMedia(stream_params);
       this.#audio_in = this.#audio_context.createMediaStreamSource(stream);
       this.#audio_in.connect(this.#analyser);
+      this.#chunks = [];
 
       if ("ogg" == this.#audio_type) {
         this.#media_recorder = new MediaRecorder(stream);
 
-        let chunks = [];
-        this.#media_recorder.ondataavailable = (event) => {
-          chunks.push(event.data);
-        }
-        this.#media_recorder.onstop = (event) => {
-          const blob = new Blob(chunks, {"type": "audio/ogg"});
-          this.set_value(window.URL.createObjectURL(blob));
-          this.run_event_listeners("complete", blob);
-          chunks = [];
+        this.#media_recorder.ondataavailable = (event) => this.#chunks.push(event.data);
+        this.#media_recorder.onstop = async (event) => {
+          await this.#set_blob(new Blob(this.#chunks, {"type": "audio/ogg"}));
+          this.#chunks = null;
         };
 
         this.#media_recorder.start();
@@ -201,6 +216,8 @@ export class CN_input_audio extends CN_base_input {
         };
         this.#audio_in.connect(this.#processor);
         this.#processor.connect(this.#audio_context.destination);
+
+        // NOTE: the complete event runs in #stop_recording()
       }
 
       this.#recording_in_progress = true;
@@ -214,12 +231,12 @@ export class CN_input_audio extends CN_base_input {
       // start recording the audio level
       this.#input_volume_promise = setInterval(() => {
         if (this.#analyser) {
-          let bufferLength = this.#analyser.frequencyBinCount;
-          let dataArray = new Uint8Array(bufferLength);
-          this.#analyser.getByteFrequencyData(dataArray);
+          const buffer_length = this.#analyser.frequencyBinCount;
+          const data_array = new Uint8Array(buffer_length);
+          this.#analyser.getByteFrequencyData(data_array);
           let total = 0;
-          for (let i = 0; i < 255; i++) { total += dataArray[i] * dataArray[i]; }
-          this.#input_volume = Math.sqrt(total / bufferLength) / 128;
+          for (let i = 0; i < 255; i++) { total += data_array[i] * data_array[i]; }
+          this.#input_volume = Math.sqrt(total / buffer_length) / 128;
         } else {
           this.#input_volume = 0;
         }
@@ -237,36 +254,35 @@ export class CN_input_audio extends CN_base_input {
   /**
    * ADD DOCS
    */
-  #stop_recording() {
-    if ("ogg" == this.#audio_type) {
-      // cancel the timeout
-      clearTimeout(this.#timeout_promise);
+  async #stop_recording() {
+    // cancel the timeout and volume interval
+    clearTimeout(this.#timeout_promise);
+    if (this.#input_volume_promise) {
+      clearInterval(this.#input_volume_promise);
+      this.#input_volume_promise = null;
+    }
 
-      if (this.#input_volume_promise) {
-        clearInterval(this.#input_volume_promise);
-        this.#input_volume_promise = null;
-      }
-      this.#input_volume = 0;
+    this.#input_volume = 0;
+
+    if ("ogg" == this.#audio_type) {
+      // disconnect everything
       this.#media_recorder.stop();
+      this.#media_recorder = null;
       this.#audio_in.disconnect();
+      this.#audio_in = null;
       this.#recording_in_progress = false;
+
+      // NOTE: the complete event runs in #start_recording()
     } else if ("wav" == this.#audio_type) {
       // Step 1: Concatenate Float32Array chunks
-      const totalLength = this.#chunks.reduce((sum, chunk) => sum + chunk.length, 0);
-      const samples = new Float32Array(totalLength);
+      const total_length = this.#chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const samples = new Float32Array(total_length);
       let offset = 0;
-      for (const chunk of this.#chunks) {
+      for (let chunk of this.#chunks) {
         samples.set(chunk, offset);
         offset += chunk.length;
       }
 
-      // cancel the timeout
-      clearTimeout(this.#timeout_promise);
-      if (this.#input_volume_promise) {
-        clearInterval(this.#input_volume_promise);
-        this.#input_volume_promise = null;
-      }
-      this.#input_volume = 0;
       const sample_rate = this.#audio_context.sampleRate;
 
       // disconnect everything
@@ -279,13 +295,13 @@ export class CN_input_audio extends CN_base_input {
       this.#audio_context.close();
       this.#audio_context = null;
       this.#recording_in_progress = false;
-      this.#chunks = [];
+      this.#chunks = null;
 
       // Step 2: Convert Float32 samples to 16-bit PCM
       const pcm_buffer = new ArrayBuffer(samples.length * 2);
       const pcm_view = new DataView(pcm_buffer);
       for (let i = 0; i < samples.length; i++) {
-        let s = Math.max(-1, Math.min(1, samples[i]));
+        const s = Math.max(-1, Math.min(1, samples[i]));
         pcm_view.setInt16(
           i * 2,
           s < 0 ? s * 0x8000 : s * 0x7FFF,
@@ -328,9 +344,17 @@ export class CN_input_audio extends CN_base_input {
       new Uint8Array(wav_buffer, 44).set(new Uint8Array(pcm_buffer));
 
       // Step 4: Create Blob
-      const blob = new Blob([wav_buffer], { type: "audio/wav" });
-      this.set_value(window.URL.createObjectURL(blob));
-      this.run_event_listeners("complete", blob);
+      await this.#set_blob(new Blob([wav_buffer], { type: "audio/wav" }));
     }
+  }
+
+  async #set_blob(blob) {
+    this.set_value(window.URL.createObjectURL(blob));
+
+    // validate and on_change must be called manually
+    const valid = await this.validate();
+    if (this.has_config("on_change")) await this.get_config("on_change")(this, valid);
+
+    this.run_event_listeners("complete", blob);
   }
 }
