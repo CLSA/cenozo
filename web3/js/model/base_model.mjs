@@ -321,11 +321,11 @@ export class CN_base_model extends CN_base_object {
               { column: "name", alias: "value" },
             ],
           },
-          modifier: {
+          modifier: [{
             where: { column: "name", operator: "like", value: `%${value}%` },
             order: "name",
             limit: 20,
-          },
+          }],
         }, params);
         return await CN_api.get(subject, api_params);
       },

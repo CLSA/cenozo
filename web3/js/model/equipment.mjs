@@ -87,11 +87,11 @@ export class CN_model_equipment extends CN_base_model {
             }],
           },
           modifier: {
-            where: {
+            where: [{
               column: "equipment.serial_number",
               operator: "like",
               value: `%${value}%`,
-            },
+            }],
             order: 'CONCAT( equipment_type.name, ": ", equipment.serial_number )',
             limit: 20,
           },
