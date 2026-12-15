@@ -50,14 +50,14 @@ export class CN_base_element extends CN_base_object {
   /**
    * ADD DOCS
    */
-  t(lang, path, params = {}) {
+  t(path, params = {}, lang = null) {
     // create i18n object on demand
     if (!this.#i18n) {
       this.#i18n = new CN_i18n();
       const i18n_data = this.get_config("i18n_data");
       if (i18n_data) this.#i18n.set_data(i18n_data);
     }
-    return this.#i18n.get(lang, path, params);
+    return this.#i18n.get(path, params, lang);
   }
 
   /**

@@ -20,7 +20,7 @@ export class CN_i18n extends CN_base_object {
   /**
    * ADD DOCS
    */
-  get(lang, path, params = {}) {
+  get(path, params = {}, lang = null) {
     if (!lang) lang = this.#default_lang;
     let node = null;
     let object_path = [lang];
