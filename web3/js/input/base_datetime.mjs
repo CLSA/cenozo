@@ -51,6 +51,7 @@ export class CN_input_base_datetime extends CN_base_input {
     const formatted_value = (
       value && !isNaN(value) ?
       CN_common.format_datetime(value, await this.get_config("get_datetime_format")(), true) :
+      this.has_config("placeholder") ? this.get_config("placeholder") :
       this.get_config("empty_label")
     );
     await super.set_value(formatted_value, value_for_record);
