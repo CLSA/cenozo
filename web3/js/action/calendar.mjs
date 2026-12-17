@@ -246,7 +246,7 @@ export class CN_action_calendar extends CN_base_action {
     });
 
     if (this.has_config("on_select")) {
-      this.#calendar.add_event_listener("selectionchanged", async (e, dates, events) => {
+      this.#calendar.add_event_listener("selectionchanged", async (dates, events) => {
         const on_select = this.get_config("on_select");
         if (CN_common.is_function(on_select)) await on_select(this.get_model(), dates, events);
       });

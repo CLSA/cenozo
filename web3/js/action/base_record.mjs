@@ -552,7 +552,7 @@ export class CN_action_base_record extends CN_base_action {
         }
       }
       prop.form_input = CN_input.create_input(prop.type, null, input_config);
-      prop.form_input.add_event_listener("undovalue", (input, data) => {
+      prop.form_input.add_event_listener("undovalue", (data) => {
         // only update the property if we're undoing from a committed value to a committed value
         if (data.was_committed && data.is_committed) this.on_set_property(prop.name);
       });

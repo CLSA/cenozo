@@ -74,7 +74,7 @@ export class CN_base_element extends CN_base_object {
   run_event_listeners(type, ...args) {
     if (CN_common.is_array(this.#event_listeners[type])) {
       this.#event_listeners[type] = this.#event_listeners[type].filter((listener, index, arr) => {
-        listener.callback(this, ...args);
+        listener.callback(...args);
         return !listener.once; // remove any listeners that are only called once
       });
     }
