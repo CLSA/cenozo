@@ -15,6 +15,7 @@
   "dependencies": {
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "*"
+    "bootstrap-icons": "^1.12.1",
+    "signature_pad": "^5.1.9"
   }
 }
