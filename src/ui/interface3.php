@@ -19,7 +19,7 @@
 <body class="loading">
   <div id="app-body" class="user-select-none">
     <nav id="main-menu-header" class="navbar navbar-expand-lg navbar-dark fixed-top bg-primary p-0 bg-loading">
-      <div class="container-fluid">
+      <div class="container-fluid px-2">
         <button type="button" class="btn btn-outline-light my-1" disabled="">
           <strong><?php echo APP_TITLE; ?></strong>
         </button>

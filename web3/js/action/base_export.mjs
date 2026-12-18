@@ -294,7 +294,7 @@ export class CN_action_base_export extends CN_base_action {
       }
     }
 
-    const footer_el = this.constructor.html('<div class="d-flex"></div>');
+    const footer_el = this.constructor.html('<div class="d-sm-flex"></div>');
 
     CN_element_label.append(footer_el, {
       for: "add_table",

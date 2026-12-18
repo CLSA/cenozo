@@ -22,10 +22,11 @@ class session extends CN_base_object {
   #data = null;
   #breadcrumb_trail;
 
+  #show_menu = true;
+  #main_content_el;
   #main_menu_header_el;
   #main_menu_offcanvas_el;
   #main_menu_offcanvas_bs;
-  #main_content_el;
   #breadcrumbs_el;
   #menu_btn_group_el;
   #menu_el;
@@ -42,6 +43,11 @@ class session extends CN_base_object {
     }
     return this.#data[category][property];
   }
+
+  /**
+   * ADD DOCS
+   */
+  get_show_menu() { return this.#show_menu; }
 
   /**
    * Gets a module by name
@@ -122,14 +128,14 @@ class session extends CN_base_object {
    * ADD DOCS
    */
   open_menu() {
-    this.#main_menu_offcanvas_bs.show();
+    if (this.#show_menu) this.#main_menu_offcanvas_bs.show();
   }
 
   /**
    * ADD DOCS
    */
   close_menu() {
-    this.#main_menu_offcanvas_bs.hide();
+    if (this.#show_menu) this.#main_menu_offcanvas_bs.hide();
   }
 
   /**
@@ -140,9 +146,11 @@ class session extends CN_base_object {
 
     const content_el = CN_base_element.html('<div class="container-fluid px-2 bg-white"></div>');
     try {
-      // show loading indicator in breadcrumb trail
-      this.#breadcrumb_trail.set_config("loading", true);
-      this.#breadcrumb_trail.update_element();
+      if (this.#show_menu) {
+        // show loading indicator in breadcrumb trail
+        this.#breadcrumb_trail.set_config("loading", true);
+        this.#breadcrumb_trail.update_element();
+      }
 
       await this.#load();
 
@@ -189,21 +197,43 @@ class session extends CN_base_object {
         crumb.name = await model.get_action().get_text("crumb");
       })()));
 
-      // update the breadcrumbs
-      this.#breadcrumb_trail.set_config("loading", false);
-      this.#breadcrumb_trail.set_config("crumb_list", crumb_list);
+      if (this.#show_menu) {
+        // update the breadcrumbs
+        this.#breadcrumb_trail.set_config("loading", false);
+        this.#breadcrumb_trail.set_config("crumb_list", crumb_list);
+      }
     } catch (error) {
       const model = new CN_model_error(error);
       this.#main_content_el.replaceChildren(content_el);
       content_el.replaceChildren(model.get_element());
       await model.run();
 
-      // update the breadcrumbs
-      this.#breadcrumb_trail.set_config("loading", false);
-      this.#breadcrumb_trail.set_config("crumb_list", [{ name: "Error", path: null }]);
+      if (this.#show_menu) {
+        // update the breadcrumbs
+        this.#breadcrumb_trail.set_config("loading", false);
+        this.#breadcrumb_trail.set_config("crumb_list", [{ name: "Error", path: null }]);
+      }
     }
 
     await CN_app_session.render();
+
+    // finally, add the menu and content to the app body
+    const app_body_el = document.getElementById("app-body");
+    app_body_el.innerHTML = "";
+    if (this.#show_menu) {
+      document.getElementById("app-body").append(this.#main_menu_header_el);
+      document.getElementById("app-body").append(this.#main_menu_offcanvas_el);
+
+      // make sure to always leave enough space for the menu
+      const on_resize = () => {
+        const height = this.#main_menu_header_el.offsetHeight;
+        this.#main_content_el.style.translate = `0 ${height}px`;
+        this.#main_menu_offcanvas_el.style.translate = `0 ${height}px`;
+      };
+      window.addEventListener("resize", on_resize);
+      on_resize();
+    }
+    document.getElementById("app-body").append(this.#main_content_el);
   }
 
   /**
@@ -216,11 +246,13 @@ class session extends CN_base_object {
     this.#breadcrumb_trail.update_element();
 
     this.#main_content_el.innerHTML = "";
-    this.#menu_btn_group_el.replaceChildren(CN_base_element.html(`
-      <div class="spinner-border text-light" role="status">
-        <span class="visually-hidden">Loading...</span>
-      </div>
-    `));
+    if (this.#show_menu) {
+      this.#menu_btn_group_el.replaceChildren(CN_base_element.html(`
+        <div class="spinner-border text-light" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      `));
+    }
     this.#set_loading_state(true);
     if (path) {
       const query = (
@@ -283,9 +315,9 @@ class session extends CN_base_object {
    * Starts the application
    */
   async start() {
-    const { CN_app_session } = await import(`${ROOT_URL}/js/app_session.mjs`);
-
     await this.#update_data();
+    const { CN_app_session } = await import(`${ROOT_URL}/js/app_session.mjs`);
+    this.#show_menu = CN_app_session.show_menu();
     if (this.#data.application.development_mode) console.info("Development mode");
     await this.#generate_ui();
     await CN_app_session.start();
@@ -326,10 +358,10 @@ class session extends CN_base_object {
   #set_loading_state(loading) {
     if (loading) {
       document.querySelector("body").classList.add("loading");
-      document.querySelector("nav.navbar").classList.add("bg-loading");
+      if (this.#show_menu) document.querySelector("nav.navbar").classList.add("bg-loading");
     } else {
       document.querySelector("body").classList.remove("loading");
-      document.querySelector("nav.navbar").classList.remove("bg-loading");
+      if (this.#show_menu) document.querySelector("nav.navbar").classList.remove("bg-loading");
     }
   }
 
@@ -409,9 +441,11 @@ class session extends CN_base_object {
    * Loads all modules and creates all models based on the current URL
    */
   async #load() {
-    // un-highlight any selected menu button
-    const selected_menu_btn_el = this.#menu_el.querySelector("button.fw-bold");
-    if (selected_menu_btn_el) selected_menu_btn_el.classList.remove("fw-bold");
+    if (this.#show_menu) {
+      // un-highlight any selected menu button
+      const selected_menu_btn_el = this.#menu_el.querySelector("button.fw-bold");
+      if (selected_menu_btn_el) selected_menu_btn_el.classList.remove("fw-bold");
+    }
 
     // reset the path model list
     this.#path_model_list.length = 0;
@@ -493,7 +527,7 @@ class session extends CN_base_object {
     );
 
     // highlight menu item corresponding with the path's first model
-    if (0 < this.#path_model_list.length) {
+    if (this.#show_menu && 0 < this.#path_model_list.length) {
       const root_name = this.get_root_name();
       const root_action_name = this.get_root_action_name();
       let root_name_action = root_name && root_action_name ? `${root_name}.${root_action_name}` : null;
@@ -516,9 +550,13 @@ class session extends CN_base_object {
    * Creates the main UI body
    */
   async #generate_ui() {
+    this.#main_content_el = CN_base_element.html('<div id="main-content" class="bg-white pt-2"></div>');
+
+    if (!this.#show_menu) return;
+
     this.#main_menu_header_el = CN_base_element.html(`
       <nav id="main-menu-header" class="navbar navbar-expand-lg navbar-dark fixed-top bg-primary p-0">
-        <div class="container-fluid">
+        <div class="container-fluid px-2">
           <button
             name="menu-button"
             type="button"
@@ -551,14 +589,8 @@ class session extends CN_base_object {
     this.#main_menu_header_el.querySelector("div.container-fluid").append(this.#menu_btn_group_el);
 
     this.#main_menu_offcanvas_el = CN_base_element.html(`
-      <div
-        class="offcanvas offcanvas-top h-auto"
-        id="main-menu-offcanvas"
-        data-bs-backdrop="false"
-        tabindex="-1"
-        style="translate: 0 46px;"
-      >
-        <div class="offcanvas-body bg-light">
+      <div class="offcanvas offcanvas-top h-auto" id="main-menu-offcanvas" data-bs-backdrop="false" tabindex="-1">
+        <div class="offcanvas-body bg-light p-2">
           <div class="row g-2">
             <div class="col">
               <button name="account" type="button" class="btn btn-secondary w-100">Account</button>
@@ -578,28 +610,26 @@ class session extends CN_base_object {
       </div>
     `);
     this.#menu_el = this.#main_menu_offcanvas_el.querySelector("div[name=menu]");
-    this.#main_content_el = CN_base_element.html('<div id="main-content"></div>');
-    document.getElementById("app-body").replaceChildren(
-      this.#main_menu_header_el,
-      this.#main_menu_offcanvas_el,
-      this.#main_content_el,
-    );
+
     this.#main_menu_offcanvas_bs = new bootstrap.Offcanvas(this.#main_menu_offcanvas_el);
 
     const access_el = this.#main_menu_header_el.querySelector("div[name=access]");
     const access_count = await CN_api.count("self/0/access");
+    const access_text_el = CN_base_element.html(`
+      <span class="d-none d-sm-block">
+        ${CN_common.uc_words(this.#data.role.name)} @ ${this.#data.site.name}
+      </span>
+    `);
     if (1 == access_count) {
-      access_el.append(CN_base_element.html(`
-        <div class="text-bg-primary mx-1 p-2">
-          ${CN_common.uc_words(this.#data.role.name)} @ ${this.#data.site.name}
-        </div>
-      `));
+      const access_div_el = CN_base_element.html('<div class="text-bg-primary me-1 p-2"></div>');
+      access_div_el.append(access_text_el);
+      access_el.append(access_div_el);
     } else {
-      const access_btn_el = CN_base_element.html(`
-        <button type="button" name="access" class="btn btn-outline-light mx-1 text-nowrap">
-          ${CN_common.uc_words(this.#data.role.name)} @ ${this.#data.site.name}
-        </button>
-      `);
+      const access_btn_el = CN_base_element.html(
+        '<button type="button" name="access" class="btn btn-outline-light me-1 text-nowrap"></button>'
+      );
+      access_btn_el.append(access_text_el);
+      access_btn_el.append(CN_base_element.html('<i class="bi bi-building-fill d-sm-none"></span>'));
       access_btn_el.addEventListener("click", async () => {
         this.close_menu();
         const response = await CN_modal_site_role.create_and_open();

@@ -194,8 +194,10 @@ export class CN_base_element extends CN_base_object {
     } else {
       if (hidden) {
         element.classList.add("d-none");
+        element.classList.add("d-sm-none");
       } else {
         element.classList.remove("d-none");
+        element.classList.remove("d-sm-none");
       }
     }
   }

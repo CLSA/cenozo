@@ -10,7 +10,7 @@ export class CN_element_label extends CN_base_element {
     }
 
     // don't replace classes, append them instead
-    config.class = ["col-form-label text-end fw-bold", config.class].join(" ").trim();
+    config.class = ["col-form-label text-sm-end fw-bold", config.class].join(" ").trim();
 
     super(parent_el, {
       ...{

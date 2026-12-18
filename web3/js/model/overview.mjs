@@ -87,7 +87,7 @@ export class CN_view_overview extends CN_action_view {
           <label class="col placeholder-glow">
             <span class="placeholder col-${Math.ceil(Math.random()*3)+6}"></span>
           </label>
-          <div class="col text-end placeholder-glow">
+          <div class="col text-sm-end placeholder-glow">
             <span class="placeholder col-${Math.ceil(Math.random()*3)+1}"></span>
           </div>
         </div>
@@ -249,7 +249,7 @@ export class CN_view_overview extends CN_action_view {
         const child_el = this.constructor.html(`
           <div class="row me-1 p-1 ${stripe ? "bg-dark-subtle" : ""}">
             <label class="col fw-bold">${node.label}</label>
-            <div class="col text-end">${node.value}</div>
+            <div class="col text-sm-end">${node.value}</div>
           </div>
         `);
 

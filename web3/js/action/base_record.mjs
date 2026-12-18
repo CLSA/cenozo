@@ -364,7 +364,7 @@ export class CN_action_base_record extends CN_base_action {
   _create_placeholder_element() {
     const prop_list = CN_common.get_list_of_numbers(7).map(() => `
       <div class="row mb-3">
-        <label class="col-sm-3 col-form-label text-end placeholder-glow">
+        <label class="col-sm-3 col-form-label text-sm-end placeholder-glow">
           <span class="placeholder placeholder-lg col-${Math.ceil(Math.random()*6)+6}"></span>
         </label>
         <div class="col-sm-9 placeholder-glow h-100">

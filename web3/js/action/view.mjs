@@ -308,7 +308,7 @@ export class CN_action_view extends CN_action_base_record {
    */
   _create_footer_element() {
     const footer_el = this.constructor.html(`
-      <div class="d-flex w-100">
+      <div class="d-sm-flex w-100">
         <div class="me-auto btn-group" role="group" name="left-btn-group"></div>
         <div class="btn-group" role="group" name="right-btn-group"></div>
       </div>

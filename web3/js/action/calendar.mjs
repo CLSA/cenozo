@@ -346,7 +346,7 @@ export class CN_action_calendar extends CN_base_action {
    */
   _create_footer_element() {
     const footer_el = this.constructor.html(
-      '<div class="d-flex align-items-center justify-content-between"></div>'
+      '<div class="d-sm-flex align-items-center justify-content-between"></div>'
     );
 
     footer_el.append(this.constructor.html('<div class="btn-group" role="group" name="left-btn-group"></div>'));
